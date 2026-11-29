@@ -215,6 +215,7 @@ function detailHTML(r) {
     ["답 온 날", md(r.replied_at)],
     ["보낼 내용", r.draft_text ? `<pre class="sent">${esc(r.draft_text)}</pre>` : ""],
     ["보낸 내용", r.sent_text ? `<pre class="sent">${esc(r.sent_text)}</pre>` : ""],
+    ["다시 넣기 내용", r.followup_text ? `<pre class="sent">${esc(r.followup_text)}</pre>` : ""],
     ["제외 사유", esc(r.group === "제외" ? r.note : "")],
     ["Gmail", gmailLink(r)],
   ].filter(([, v]) => v);
@@ -254,7 +255,7 @@ function render() {
       <td data-label="업체"><span><span class="name">${esc(r.name)}</span>${site}</span></td>
       <td data-label="창구" class="mail">${viaOf(r) === "mail" ? `<span class="via via-mail">✉️ 제휴메일</span><span class="addr">${esc(r.email)}</span>`
         : viaOf(r) === "form" ? `<span class="via via-form">📝 제안폼</span>${safeUrl(r.channel) ? `<a class="addr" href="${esc(safeUrl(r.channel))}" target="_blank" rel="noopener">${esc(shortUrl(r.channel))}</a>` : ""}` : ""}</td>
-      <td data-label="상태"><span class="badge b-${label}">${label}</span></td>
+      <td data-label="상태"><span><span class="badge b-${label}">${label}</span>${r.followup_label ? `<br><small class="when">${esc(r.followup_label)}</small>` : ""}</span></td>
       <td data-label="날짜" class="when">${dateOf(r)}</td></tr>` +
       (open === r.id ? `<tr class="detail">${detailHTML(r)}</tr>` : "");
   }).join("");
